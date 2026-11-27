@@ -87,9 +87,14 @@ export function FloorCanvas({
               </G>
             ) : null}
             {showLabels && poi.name ? (
-              <SvgText x={x} y={y + r + 8 * k} fontSize={6.5 * k} fill={INK} textAnchor="middle">
-                {poi.name.length > 14 ? `${poi.name.slice(0, 13)}…` : poi.name}
-              </SvgText>
+              <G pointerEvents="none">
+                <SvgText x={x} y={y + r + 8 * k} fontSize={7 * k} fontWeight="bold" fill="none" stroke="#FFFFFF" strokeWidth={3 * k} strokeLinejoin="round" textAnchor="middle">
+                  {poi.name.length > 14 ? `${poi.name.slice(0, 13)}…` : poi.name}
+                </SvgText>
+                <SvgText x={x} y={y + r + 8 * k} fontSize={7 * k} fontWeight="bold" fill="#111827" textAnchor="middle">
+                  {poi.name.length > 14 ? `${poi.name.slice(0, 13)}…` : poi.name}
+                </SvgText>
+              </G>
             ) : null}
           </G>
         );

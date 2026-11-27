@@ -5,8 +5,8 @@ import { refreshOperations } from '@/data/venue/scenarios';
 import { refreshIncident, refreshMaps, refreshPromotions } from '@/data/venue/venue';
 
 const INTERVAL_MS = 5000;
-/** Promotions change rarely: refresh them every 12th tick (about a minute). */
-const PROMO_EVERY = 12;
+/** Refresh promotion names alongside map changes. */
+const PROMO_EVERY = 1;
 
 /** Polls the backend while the screen is mounted and the app is in the foreground. */
 export function useLiveVenue() {

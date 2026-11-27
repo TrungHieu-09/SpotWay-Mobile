@@ -82,6 +82,7 @@ export type PublicNode = {
 
 export type PublicStore = {
   id: string
+  poiId?: string | null
   floorId: string
   nodeId: string | null
   name: string

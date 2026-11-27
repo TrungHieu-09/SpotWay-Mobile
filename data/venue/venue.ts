@@ -359,7 +359,7 @@ const blockedIdsOf = (maps: PublicFloorMap[]) =>
  * on the server (a node becomes an escalator, a connector is added) the phone's copy is out of date and is reloaded.
  */
 const structureOf = (maps: PublicFloorMap[]) =>
-  maps.flatMap((m) => [...m.nodes.map((n) => `n:${n.id}:${n.type}`), ...m.edges.map((e) => `e:${e.id}`)]).sort().join('|');
+  maps.flatMap((m) => [...m.nodes.map((n) => `n:${n.id}:${n.type}`), ...m.edges.map((e) => `e:${e.id}`), ...m.pois.map((p) => JSON.stringify(['p', p.id, p.name, p.nodeId, p.category, p.x, p.y])), ...m.stores.map((s) => JSON.stringify(['s', s.id, s.name, s.nodeId]))]).sort().join('|');
 const linksOf = (links: VerticalLink[] = []) => links.map((l) => `${l.kind}:${l.nodeIdFrom}:${l.nodeIdTo}`).sort().join('|');
 let structureSig = '';
 let linksSig = '';
@@ -416,8 +416,9 @@ export async function refreshMaps(): Promise<void> {
 /** Reloads the running promotions; a failure keeps what is already known. */
 export async function refreshPromotions(): Promise<void> {
   try {
-    const list = await request<BuildingPromotion[]>(`/public/buildings/${activeBuildingId}/promotions`, undefined, 10_000);
-    if (JSON.stringify(list.map((p) => p.id)) !== JSON.stringify(state.promotions.map((p) => p.id))) setState({ promotions: list });
+    const buildingId = activeBuildingId;
+    const list = await request<BuildingPromotion[]>(`/public/buildings/${buildingId}/promotions`, undefined, 10_000);
+    if (buildingId === activeBuildingId && JSON.stringify(list) !== JSON.stringify(state.promotions)) setState({ promotions: list });
   } catch {
     // Promotions are a bonus; never block the map on them.
   }

@@ -97,9 +97,10 @@ export default function FloorMapScreen() {
     setAdoptedFrom(fromNode);
   }, [fromNode, adoptedFrom]);
   const startNode = startNodeId ? nodeById(startNodeId) : undefined;
+  const startFloorId = startNode?.floorId;
   useEffect(() => setUserNode(startNodeId), [startNodeId]);
 
-  const [floorId, setFloorId] = useState<string | null>(floorParam ?? null);
+  const [floorId, setFloorId] = useState<string | null>(dest ? null : (floorParam ?? null));
   useEffect(() => {
     if (!floorId && startNode) setFloorId(startNode.floorId);
   }, [floorId, startNode]);
@@ -140,11 +141,11 @@ export default function FloorMapScreen() {
   // A destination picked on the search screen replaces the current one.
   useEffect(() => {
     if (!dest) return;
-    if (floorParam) setFloorId(floorParam);
+    if (startFloorId) setFloorId(startFloorId);
     tripDestRef.current = dest;
     setDestId(dest);
     setNavigating(true);
-  }, [dest, floorParam, ts]);
+  }, [dest, ts, startFloorId]);
 
   const destination = useMemo(() => destinations.find((d) => d.id === destId) ?? null, [destinations, destId]);
   const store = destination;

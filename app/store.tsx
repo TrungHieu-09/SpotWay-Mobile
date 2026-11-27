@@ -204,7 +204,7 @@ export default function StoreDetailScreen() {
           onPress={() =>
             router.dismissTo({
               pathname: '/map',
-              params: { from, dest: store.id, floor: store.floorId, ts: String(Date.now()) },
+              params: { from, dest: store.id, ts: String(Date.now()) },
             })
           }
           style={styles.cta}>

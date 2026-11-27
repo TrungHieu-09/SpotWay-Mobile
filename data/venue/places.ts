@@ -1,4 +1,5 @@
 import type { PublicPoi, PublicSearchResult } from './types';
+import { uniqueDestinations } from './unique-destinations';
 import { floorLabel, type VenueState } from './venue';
 
 export type StoreCategory =
@@ -44,7 +45,7 @@ export type Place = {
 };
 
 export function placesOf(venue: Pick<VenueState, 'destinations' | 'mapsByFloorId'>): Place[] {
-  return venue.destinations.map((d: PublicSearchResult) => {
+  return uniqueDestinations(venue.destinations, venue.mapsByFloorId).map((d: PublicSearchResult) => {
     const poi = venue.mapsByFloorId[d.floorId]?.pois.find((p) => p.id === d.id);
     return {
       id: d.id,
